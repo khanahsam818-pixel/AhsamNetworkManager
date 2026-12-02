@@ -14,7 +14,7 @@ Install / Update:
 2. Zip extract karein, files ko project folder mein copy kar dein, replace karein.
 3. start.bat double-click karein.
 4. Browser: http://127.0.0.1:8000
-   Login: admin / ahsam123
+   Login: admin / AhsamNet2026
    Mobile: http://192.168.1.106:8000
 
 Rename:

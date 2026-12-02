@@ -174,7 +174,7 @@ LOGIN_HTML = """
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Login - Ahsam Network Manager</title>
 <style>body{font-family:Arial;background:#f2f4f7;display:flex;justify-content:center;padding:60px 20px} .box{background:#fff;padding:24px;border-radius:12px;width:320px;box-shadow:0 1px 6px rgba(0,0,0,.15)} input{width:100%;padding:10px;margin:8px 0;box-sizing:border-box} button{width:100%;padding:10px;background:#2563eb;color:#fff;border:0;border-radius:8px;cursor:pointer}</style></head>
-<body><div class="box"><h2>Ahsam Network Manager v3</h2><p>Login karein. Default password <b>ahsam123</b> hai - config.json me badal lein.</p>
+<body><div class="box"><h2>Ahsam Network Manager v3</h2><p>Login karein. Default password <b>AhsamNet2026</b> hai - config.json me badal lein.</p>
 <form method="post" action="/login"><input name="username" placeholder="Username" value="admin"><input name="password" type="password" placeholder="Password"><button>Login</button></form></div></body></html>
 """
 
@@ -243,7 +243,7 @@ def login_page(): return LOGIN_HTML
 
 @app.post("/login")
 def do_login(username: str = Form(...), password: str = Form(...)):
-    if username == CONFIG.get("login_user", "admin") and password == CONFIG.get("login_password", "ahsam123"):
+    if username == CONFIG.get("login_user", "admin") and password == CONFIG.get("login_password", "AhsamNet2026"):
         resp = RedirectResponse("/", status_code=303); resp.set_cookie("ahsam_auth", AUTH_TOKEN, httponly=True); return resp
     return HTMLResponse(LOGIN_HTML + "<p style='color:red'>Galat password</p>", status_code=401)
 

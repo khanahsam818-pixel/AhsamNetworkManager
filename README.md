@@ -23,7 +23,7 @@ Topology: Router 1 → Router 2 → Router 3 (cascaded WAN/NAT).
 1. Install Python 3.14 from python.org
 2. Extract this repo to a folder, e.g. `C:\Users\Ahsam khan\AhsamNetworkManager`
 3. Double-click `start.bat`
-4. Open http://127.0.0.1:8000 — login `admin` / `ahsam123`
+4. Open http://127.0.0.1:8000 — login `admin` / `AhsamNet2026`
 5. Mobile on home Wi-Fi: http://192.168.1.106:8000
 
 **Change the password first** in `config.json` (`login_password`).
