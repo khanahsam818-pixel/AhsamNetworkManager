@@ -1,6 +1,6 @@
 @echo off
 REM ============================================================
-REM Ahsam Network Manager - Auto-Start Helper (v4.0)
+REM Ahsam Network Manager - Auto-Start Helper (v5.0)
 REM Ye file khud se auto-start ON nahi karti. Sirf tab chalaye
 REM jab aap chahte hain ke PC on hote hi dashboard khud chal jaye.
 REM Ye sirf Windows Startup folder me ek shortcut banata hai.

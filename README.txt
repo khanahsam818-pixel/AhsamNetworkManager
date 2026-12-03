@@ -1,45 +1,49 @@
-Ahsam Network Manager - Version 4.0
-=====================================
+Ahsam Network Manager - Version 5.0 (Tenda-style professional UI)
+===============================================================
 
-V4 mein naya:
-- Dashboard Block / Unblock: device ko Blocked mark karein (SQLite me save).
-  IMPORTANT: Ye sirf dashboard par Blocked dikhata hai - router ko koi
-  command NAHI bhejta. Asli block ke liye router admin page khud kholna
-  parega: Bandwidth Control switch OFF, ya Advanced > MAC Address Filter
-  (Forbid Only). Block dabane par steps + router ka link milega.
-  Block sirf Router 1 ke devices par hota hai. PC aur routers kabhi
-  block nahi hote (protected hain).
-- Reboot: automatic reboot NAHI hota. Reboot button sirf warning deta hai,
-  request log karta hai, aur router admin page kholta hai (Tools > Reboot).
-  Internet 1-2 minute band hoga.
-- Online/Offline: device 10 minute ke andar dikha to Online, warna Offline.
-  First seen + Last seen har device ke liye.
-- Quick Scan: sirf known IPs + PC + routers, fast. Full Scan: 1-254.
-- Password Change: dashboard se password badlein (purana password zaroori).
-  Naya password: admin / AhsamNet2026 (pehle se hi badla hua hai).
-- Device Notes: har device par note likhein (jaise: Ahmed ka phone).
-- Per-device History: first seen, last seen, recent sightings.
-- Devices router ke hisab se grouped, search + router/blocked filter.
-- CSV Download mein ab blocked + status + notes bhi hain.
+V5 mein naya (ek hi badi upgrade, audit ke mutabiq):
+- Professional UI: Tenda jaisa orange header, tabs (Dashboard / Devices /
+  Speed / Wi-Fi / DHCP / Parental / Backup / Settings), router cards,
+  totals bar, mobile par bhi saaf.
+- Live Speed: router page se real down/up speed, agar na mile to "-" dikhega,
+  koi number invent nahi hoga.
+- Speed History Graph: har device ki speed history, 7 din tak.
+- Speed Limit: 128 / 256 / 512 KB/s + Unlimited + custom. Dashboard mein
+  save hoga, asli limit router se lagana parega (Bandwidth Control dropdown).
+  PC aur routers par limit nahi lag sakta.
+- Wi-Fi Panel: har router ka SSID, security, channel - sirf dekhne ke liye.
+- DHCP Panel: DHCP client list + Router 3 ka IP fix karne ka guided kaam
+  (MAC CC:2D:21:94:BD:F0 -> 192.168.2.100, Router 2 par).
+- Parental Panel: time + blocked sites (youtube, tiktok...), max 10 rules.
+  Asli rule router Parental Control / URL Filter se lagana parega.
+- Port Forwarding + Remote Management: sirf dekhne ke liye. Router 2 ka
+  8080 -> 192.168.2.100 wala rule kabhi delete NA karein.
+- Backup-all-3 checklist: har router ka backup date + firmware ek jagah.
+- Unknown device alert, Health Events, Audit Log, Full Report CSV,
+  har device ki Ping latency (ms).
+
+V4 wali cheezein barkarar hain: login, rename, notes, online/offline,
+quick/full scan, dashboard block, guided reboot, password change,
+history, CSV export, auto-start.
+
+IMPORTANT - Block / Speed Limit / Reboot ki limit:
+- Tenda F3 ke liye koi verified block/reboot/limit command nahi mili, is
+  liye dashboard router ko blind command NAHI bhejta - ye safe hai.
+- Dashboard Block = sirf dashboard par nishan + router ke steps/link.
+  Asli block router admin se: Bandwidth Control switch OFF, ya MAC Filter.
+- Factory Reset, Firmware upload, WAN/LAN change - dashboard mein kabhi nahi.
 
 Install / Update:
 1. Pehle purani kaali window band kar dein.
 2. Zip extract karein, files ko project folder mein copy kar dein, replace karein.
-   Purana history.db delete NAHI karein - usme aapke naam aur history hai.
-   (Nayi history.db khud ban jaye gi agar na ho.)
+   Purana history.db delete NAHI karein - usme naam, notes, blocks, history hai.
+   V5 purani history.db ko migrate karta hai, delete nahi karta.
 3. start.bat double-click karein.
 4. Browser: http://127.0.0.1:8000
    Login: admin / AhsamNet2026
    Mobile: http://192.168.1.106:8000
 
-Auto-Start (optional):
-- auto_start.bat sirf tab chalaye jab PC on hote hi dashboard khud chahiye.
-- Ye Startup folder me shortcut banata hai. Band karna ho to shortcut delete kar dein.
-- Ye khud se on nahi hota.
-
-Block / Reboot ki limit samajh lein:
-- Tenda F3 ke liye koi verified block/reboot command nahi mili, is liye
-  dashboard router ko blind command NAHI bhejta - ye jaan boojh kar safe hai.
-- Dashboard Block = sirf dashboard par nishan. Asli block router se hota hai.
+Auto-Start (optional): auto_start.bat sirf tab chalaye jab PC on hote hi
+dashboard khud chahiye. Ye Startup shortcut banata hai, khud se on nahi hota.
 
 Dashboard sirf ghar ke network par chalega. Internet par expose NAHI karein.

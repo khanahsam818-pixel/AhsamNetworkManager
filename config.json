@@ -50,6 +50,6 @@
     }
   ],
   "scan_subnet": "192.168.1",
-  "secret": "ahsam-network-manager-v4",
-  "version": "4.0"
+  "secret": "ahsam-network-manager-v5",
+  "version": "5.0"
 }

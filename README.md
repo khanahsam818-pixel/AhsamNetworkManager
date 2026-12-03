@@ -1,6 +1,7 @@
-# Ahsam Network Manager
+# Ahsam Network Manager v5.0
 
-Dashboard for 3 home routers, from one place. Python + FastAPI, Windows.
+Tenda-style professional dashboard for 3 home routers, from one place.
+Python + FastAPI, Windows, local network only.
 
 ## Routers
 
@@ -10,61 +11,63 @@ Dashboard for 3 home routers, from one place. Python + FastAPI, Windows.
 
 Topology: Router 1 → Router 2 → Router 3 (cascaded WAN/NAT).
 
-## Version 4.0 — what it does
+## V5 — what's new (one big batch, audit §4-§6)
 
-- Router Online/Offline check + history summary (% online)
-- Device scan for Router 1 subnet (`192.168.1.x`) via ping + ARP:
-  **Quick Scan** (known IPs + PC + routers only, fast) and **Full Scan** (1–254)
-- Device Online/Offline: seen in the last 10 minutes = Online; first_seen + last_seen per device
-- Friendly device names: `config.json` known devices + Rename button (saved in SQLite)
-- Device notes, per-device history (sightings), devices grouped by router,
-  search + filter by router / online / offline / blocked
-- **Dashboard Block / Unblock (honest, safe):** blocked MACs are stored in
-  SQLite and shown as Blocked. **No command is sent to any router** — no
-  verified goform block/reboot endpoint exists for Tenda F3 firmware
-  V12.01.01.42_multi / V5.07.49.en, so blind commands are deliberately
-  NOT sent. To actually block a device, use the router admin page the
-  dashboard links to: Bandwidth Control switch off, or
-  Advanced > MAC Address Filter (Forbid Only). Block works only for
-  Router 1 devices. PC and all three routers are protected and can
-  never be blocked.
-- **Reboot (no automatic command):** the Reboot button shows a warning
-  (internet will be down 1–2 minutes), logs the request, and opens the
-  router admin page (Tools > Reboot). No goform reboot endpoint is called.
-- Change password from the dashboard (`/api/change-password`, old password
-  required; the auth secret rotates, so old sessions end)
-- Simple login, SQLite history, CSV export (now includes blocked + status + notes), auto-refresh 60s
-- Auto-start helper `auto_start.bat` — only creates a Startup shortcut when
-  you run it; reversible by deleting the shortcut. It does not enable itself.
-- Mobile + PC, same home Wi-Fi only — NOT exposed to the internet
+Professional Tenda-style UI: orange header, tabs Dashboard / Devices / Speed /
+Wi-Fi / DHCP / Parental / Backup / Settings, router cards, totals bar, mobile-first.
+
+- **Live speed (read-only):** per-router total down/up from the Tenda Status /
+  Bandwidth page, scraped best-effort. If it cannot be read, the dashboard
+  shows "—" — it never invents a number.
+- **Speed history graph:** per-device samples stored in SQLite (7 days),
+  inline canvas chart, no external CDN.
+- **Speed limit (intent, guided):** 128 / 256 / 512 KB/s + Unlimited + custom.
+  Saved in the dashboard, applied in the router (Bandwidth Control dropdown).
+  Protected MACs (PC, routers) rejected.
+- **Wi-Fi panel:** SSID, security, channel per router (read-only; Router 1 SSID
+  filled from the live page when readable).
+- **DHCP panel:** DHCP client list per router + guided reservation task
+  (Router 3: CC:2D:21:94:BD:F0 → 192.168.2.100 on Router 2).
+- **Parental panel:** hours + blocked sites per device, max 10 rules (Tenda limit),
+  guided URL/Client Filter steps.
+- **Port forwarding + Remote Management:** read-only display. The Router 2 rule
+  8080 → 192.168.2.100 is load-bearing — never delete it.
+- **Backup-all-3 checklist:** per-router backup date + firmware recorded.
+- **Beyond Tenda:** unknown-device alert, health events (router offline/online),
+  audit log for every block/limit/reboot request, full-report CSV, ping latency.
+
+Kept from V4: login, rename, notes, online/offline, quick/full scan, dashboard
+block, guided reboot, change password (session rotates), history, CSV export,
+auto-start helper.
+
+## Honest limits
+
+Tenda F3 has no documented public API and no verified goform block/reboot/
+speed-limit endpoint for firmware V12.01.01.42 / V5.07.49. So the dashboard
+**does not send blind commands to any router**. Block / speed limit / parental
+rules are stored as intent in the dashboard and applied via guided steps in
+the router admin page. Reboot is guided only. Factory reset, firmware upload,
+WAN/LAN changes are never offered. This is deliberate and safe.
 
 ## Run it (Windows)
 
-1. Install Python 3.14 from python.org
-2. Extract this repo to a folder, e.g. `C:\Users\Ahsam khan\AhsamNetworkManager`
+1. Close the old black window first.
+2. Extract the zip, replace files in the project folder — **keep history.db**
+   (it holds names, notes, blocks, history; V5 migrates it, never deletes it).
 3. Double-click `start.bat`
 4. Open http://127.0.0.1:8000 — login `admin` / `AhsamNet2026`
 5. Mobile on home Wi-Fi: http://192.168.1.106:8000
 
-Change the password from the dashboard (Password Change box) or in
-`config.json` (`login_password`). Do not expose this dashboard to the
-internet. Do not delete `history.db` on update — it holds your device
-names, notes, blocks and history.
+Auto-start (optional): run `auto_start.bat` once; it only creates a Startup
+shortcut. Delete the shortcut to stop it.
 
 ## Files
 
-- `app.py` — FastAPI dashboard
+- `app.py` — FastAPI dashboard (v5)
 - `config.json` — routers, login, known device names
 - `requirements.txt` — fastapi, uvicorn, python-multipart
 - `start.bat` — Windows launcher
-- `auto_start.bat` — optional auto-start helper (creates a Startup shortcut)
+- `auto_start.bat` — optional auto-start helper
 - `README.txt` — simple Urdu instructions
 
-## Notes / limits
-
-- Router 2/3 devices are behind NAT, so the PC cannot scan them directly.
-  Their device lists are best-effort via Tenda goform endpoints, with a direct
-  link to each router's admin page.
-- Dashboard Block is a dashboard record only. Real blocking happens in the
-  router admin page. Reboot is also manual from the router admin page.
-- Blocked devices, notes and renames live in `history.db` (SQLite, local only).
+Do not expose this dashboard to the internet.
